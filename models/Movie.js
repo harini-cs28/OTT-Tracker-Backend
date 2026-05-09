@@ -2,12 +2,6 @@ const mongoose = require("mongoose");
 
 const movieSchema = new mongoose.Schema(
   {
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-
     title: {
       type: String,
       required: true,
@@ -19,12 +13,6 @@ const movieSchema = new mongoose.Schema(
     },
 
     image: String,
-
-    status: {
-      type: String,
-      enum: ["planned", "completed"],
-      default: "planned",  
-    }
   },
   { timestamps: true }
 );

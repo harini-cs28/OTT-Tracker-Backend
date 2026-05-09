@@ -3,18 +3,18 @@ const Movie = require("../models/Movie");
 /* ================= ADD MOVIE ================= */
 const addMovie = async (req, res) => {
   try {
-    const { title, platform, image, status } = req.body;
+    const { title, platform, image } = req.body;
 
     if (!title || !platform) {
-      return res.status(400).json({ message: "Title and platform are required" });
+      return res
+        .status(400)
+        .json({ message: "Title and platform are required" });
     }
 
     const movie = await Movie.create({
-      user: req.user.id,
       title,
       platform,
       image,
-      status: status?.toLowerCase() || "planned"
     });
 
     res.status(201).json(movie);
@@ -27,7 +27,7 @@ const addMovie = async (req, res) => {
 /* ================= GET MOVIES ================= */
 const getMovies = async (req, res) => {
   try {
-    const movies = await Movie.find({ user: req.user.id }).sort({ createdAt: -1 });
+    const movies = await Movie.find().sort({ createdAt: -1 });
     res.json(movies);
   } catch (err) {
     console.error("Get movies error:", err.message);

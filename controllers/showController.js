@@ -3,20 +3,21 @@ const Show = require("../models/Show");
 /* ============= ADD SHOW ============= */
 const addShow = async (req, res) => {
   try {
-    const { title, platform, episode, image, status } = req.body;
+    const { title, platform, image, genre, description, releaseYear } = req.body;
 
     if (!title || !platform) {
-      return res.status(400).json({ message: "Title and platform are required" });
+      return res
+        .status(400)
+        .json({ message: "Title and platform are required" });
     }
 
     const show = await Show.create({
-      user: req.user.id,
       title,
       platform,
       image,
-      episode: episode || "",
-      status: status?.toLowerCase() || "planned",
-      history: episode ? [{ episode }] : []        // FIXED
+      genre,
+      description,
+      releaseYear,
     });
 
     res.status(201).json(show);
@@ -29,7 +30,7 @@ const addShow = async (req, res) => {
 /* ============= GET SHOWS ============= */
 const getShows = async (req, res) => {
   try {
-    const shows = await Show.find({ user: req.user.id }).sort({ updatedAt: -1 });
+    const shows = await Show.find().sort({ updatedAt: -1 });
     res.json(shows);
   } catch (err) {
     console.error("Get shows error:", err.message);

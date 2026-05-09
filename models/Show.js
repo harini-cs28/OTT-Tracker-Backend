@@ -10,21 +10,13 @@ const historySchema = new mongoose.Schema({
 
 const showSchema = new mongoose.Schema(
   {
-    user: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
     title: { type: String, required: true },
     platform: { type: String, required: true },
     image: String,
-    episode: String,
-    status: {
-      type: String,
-      enum: ["planned", "watching", "completed"],
-      default: "planned",
-    },
-    history: [historySchema],
+
+    genre: { type: String, default: "" },
+    description: { type: String, default: "" },
+    releaseYear: { type: String, default: "" },
   },
   { timestamps: true }
 );
